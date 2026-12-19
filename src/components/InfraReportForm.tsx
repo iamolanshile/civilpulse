@@ -10,7 +10,6 @@ import {
   Send,
   ShieldCheck,
 } from "lucide-react";
-import { PhoneVerify } from "./PhoneVerify";
 import { TaxVerifyCard } from "./TaxVerifyCard";
 import { EvidenceUploader, type LocalEvidence } from "./EvidenceUploader";
 import { ReportSuccess, type SubmitSuccess } from "./ReportSuccess";
@@ -26,7 +25,6 @@ import type { SafeUser } from "@/lib/types";
 import styles from "./report.module.css";
 
 const STEP_LABELS = ["Asset & location", "Issue & story", "Review & send"];
-const DEMO_PHONE = "08030001234";
 
 export function InfraReportForm() {
   const [sessionLoading, setSessionLoading] = useState(true);
@@ -189,13 +187,13 @@ export function InfraReportForm() {
       };
       if (res.status === 401) {
         setUser(null);
-        setErrors([data.error ?? "Your session expired. Verify your phone and Tax ID again."]);
+        setErrors([data.error ?? "Your session expired. Sign in with your Tax ID again."]);
         focusTop();
         return;
       }
       if (data.code === "TAX_REQUIRED") {
         setUser((u) => (u ? { ...u, taxVerified: false } : u));
-        setErrors([data.error ?? "Verify your Tax ID before sending an infrastructure report."]);
+        setErrors([data.error ?? "Sign in with your Tax ID before sending an infrastructure report."]);
         focusTop();
         return;
       }
@@ -231,29 +229,12 @@ export function InfraReportForm() {
     );
   }
 
-  if (!user) {
+  if (!user || !user.taxVerified) {
     return (
       <div className={styles.gateWrap}>
-        <PhoneVerify
-          onVerified={(u) => { setUser(u); setErrors([]); }}
-          demoPhone={DEMO_PHONE}
-          heading="First, verify your phone number"
-          intro="Infrastructure reports need a verified phone and a Kwara Tax ID. Start with your phone. For the fastest demo, use Amina Yusuf's verified number below. To see the Tax ID check, use any other number and pick a demo identity."
-        />
+        <TaxVerifyCard onVerified={(u) => { setUser(u); setErrors([]); }} />
         <p className={styles.gateNote}>
-          Prototype mode: no SMS is sent. The demo code appears on screen after you tap &ldquo;Send code&rdquo;.
-        </p>
-      </div>
-    );
-  }
-
-  if (!user.taxVerified) {
-    return (
-      <div className={styles.gateWrap}>
-        <TaxVerifyCard user={user} onVerified={(u) => { setUser(u); setErrors([]); }} />
-        <p className={styles.gateNote}>
-          Phone verified as •••• {user.phoneLast4 ?? "••••"}. Your Tax ID is only used for verification and is never
-          shown publicly.
+          Your Tax ID is used only to sign in and is never shown publicly. Prototype mode: no real tax record is checked.
         </p>
       </div>
     );
@@ -268,7 +249,7 @@ export function InfraReportForm() {
         <div className={styles.sessionInfo}>
           <ShieldCheck size={16} aria-hidden="true" />
           <span>{user.name ?? "Verified citizen"}</span>
-          <span className={styles.sessionTag}>Phone verified</span>
+          {user.phoneVerified && <span className={styles.sessionTag}>Phone verified</span>}
           <span className={styles.sessionTag}>Tax ID •••• {user.taxIdLast4 ?? "••••"}</span>
         </div>
         <button type="button" className={styles.signOutBtn} onClick={signOut}>
@@ -477,8 +458,8 @@ export function InfraReportForm() {
             <div className={styles.formHead}>
               <h2 className={styles.formTitle}>Check your report before sending.</h2>
               <p className={styles.formLead}>
-                Your verified Tax ID and phone number travel with this report. The public timeline will show status and
-                official updates only.
+                Your verified Tax ID travels with this report. The public timeline will show status and official
+                updates only.
               </p>
             </div>
             <div className={styles.formBody}>
@@ -529,8 +510,8 @@ export function InfraReportForm() {
                 />
                 <span>
                   I confirm this is a truthful report of what I observed. I understand the Tax ID check is simulated in
-                  this prototype, that AI triage is an assistive first read, and that I may be contacted on my verified
-                  phone for follow-up.
+                  this prototype, that AI triage is an assistive first read, and that officials may reply on the public
+                  tracking page.
                 </span>
               </label>
 

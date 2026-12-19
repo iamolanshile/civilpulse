@@ -128,7 +128,7 @@ export function PhoneVerify({
           {demoPhone && (
             <div className={styles.demoBox}>
               <span>
-                <strong>Demo tip:</strong> use Amina Yusuf&rsquo;s verified number to go straight to the form. Any other number shows the Tax ID check next.
+                <strong>Demo tip:</strong> use this verified number for a quick demo.
               </span>
               <button type="button" className={styles.demoPhoneBtn} onClick={() => setPhone(demoPhone)}>
                 Use {demoPhone}

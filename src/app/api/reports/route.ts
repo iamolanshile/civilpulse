@@ -46,7 +46,7 @@ export async function POST(req: Request) {
     const user = await getCurrentUser();
     if (!user) {
       return NextResponse.json(
-        { error: "Verify your phone number before sending a report.", code: "AUTH_REQUIRED" },
+        { error: "Verify your identity before sending a report.", code: "AUTH_REQUIRED" },
         { status: 401, headers: NO_STORE },
       );
     }
@@ -170,7 +170,7 @@ export async function POST(req: Request) {
       if (!user.taxVerified) {
         return NextResponse.json(
           {
-            error: "Verify your Kwara Tax ID before sending an infrastructure report.",
+            error: "Sign in with your Kwara Tax ID before sending an infrastructure report.",
             code: "TAX_REQUIRED",
           },
           { status: 403, headers: NO_STORE },

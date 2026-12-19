@@ -80,19 +80,19 @@ The live prototype is at **https://civilpulse-zeta.vercel.app/**. Vercel deploys
 4. Complete the 3 steps: visit details → ratings, story and optional evidence → review and send.
 5. The success screen shows the tracking code, AI priority band, suggested desk and response target.
 
-### Infrastructure reporter (Tax ID)
+### Infrastructure reporter (Tax ID only)
 
 1. Open `/report/infrastructure`.
-2. Fastest demo: phone `08030001234` (Amina Yusuf, already Tax-ID verified) — the form opens after the OTP step.
-3. To see the Tax ID screen, use any other phone, then pick a demo identity:
+2. Enter one of the demo Tax IDs below, or tap **Use this Tax ID**. No phone number, OTP or full name is needed.
+3. Tap **Sign in with Tax ID**. The form opens.
 
-| Full name | Tax ID (TIN) | Phone | LGA |
-| --- | --- | --- | --- |
-| Amina Yusuf | `2045187301` | `08030001234` | Ilorin West |
-| Tunde Balogun | `3084729156` | `08060004567` | Offa |
-| Fatima Saliu | `4410298765` | `09020002211` | Ilorin East |
+| Full name | Tax ID (TIN) | LGA |
+| --- | --- | --- |
+| Amina Yusuf | `2045187301` | Ilorin West |
+| Tunde Balogun | `3084729156` | Offa |
+| Fatima Saliu | `4410298765` | Ilorin East |
 
-These are fake test records in a simulated registry. No live KW-IRS or NRS record is checked.
+These are fake test records in a simulated registry. No live KW-IRS or NRS record is checked. A phone-verified hospital user who opens the infrastructure form can enter a Tax ID to link it to the same account.
 
 ### Sample tracking codes
 
@@ -110,7 +110,7 @@ Public tracking shows status, priority band, category, desk, dates, timeline eve
 
 ## What works in the prototype
 
-- **Verified entry.** Simulated phone OTP (6 digits, 10-minute expiry, 5 attempts, rate limits). Simulated Tax ID check (10-digit TIN plus exact full name). Separate official login with a hashed password.
+- **Verified entry.** Hospital reporters use a simulated phone OTP (6 digits, 10-minute expiry, 5 attempts, rate limits). Infrastructure reporters sign in with a Tax ID only: a simulated check of the 10-digit TIN, with no phone step and no name check. Separate official login with a hashed password.
 - **Hospital report form.** Senator Oluremi Tinubu Hospital pre-selected or another public hospital; department, reporter type, visit date; overall rating, four ratings, recommendation, main concern, story, consent.
 - **Infrastructure report form.** 9 asset types, all 16 Kwara LGAs, location detail, severity, date observed, issue category, story, consent.
 - **Evidence uploads.** Up to 3 photos or short videos; 5 MB per file and 9 MB total; JPEG, PNG, WebP, MP4, WebM, QuickTime; browser-side resize to max 1280px JPEG; SHA-256 and dHash fingerprints; brightness and sharpness quality check; reuse detection across reports.
@@ -196,7 +196,7 @@ Before any real deployment: connect a real SMS gateway and the KW-IRS verificati
 
 ## Prototype limits
 
-- Identity checks are simulated: no SMS is sent and the Tax ID registry has only three fake records. In the demo, any phone-verified account can claim one of those fake identities with the matching TIN and name; a real registry would bind the TIN to the taxpayer.
+- Identity checks are simulated: no SMS is sent and the Tax ID registry has only three fake records. In the demo, anyone who enters one of those three fake Tax IDs signs in as that identity; there is no phone check or name check for infrastructure reporters. A real registry would bind the TIN to the taxpayer with a real check.
 - All seeded reports, names and TINs are test data.
 - The AI is a rules engine built for clear English. It cannot judge what is inside a photo; image checks only measure light and sharpness.
 - SQLite and in-memory rate limits assume one server process. On Vercel, the database lives in the temp folder, so demo data can reset when the server restarts (see [Deploying on Vercel](#deploying-on-vercel)).

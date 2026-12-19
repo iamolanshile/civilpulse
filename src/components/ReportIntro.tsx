@@ -31,8 +31,8 @@ const COPY: Record<
     ),
     lead: "For Kwara citizens with a verified Tax ID. Tell government what is broken, where it is, and how it affects people.",
     aside: [
-      "A phone number you can verify",
-      "A Kwara Tax ID (10 digits)",
+      "A Kwara Tax ID (10 digits) — that is all you need to sign in",
+      "No phone number needed",
       "Street, landmark and LGA",
       "Photos or a short clip (optional)",
     ],
