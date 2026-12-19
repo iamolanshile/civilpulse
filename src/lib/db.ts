@@ -1,5 +1,6 @@
 import Database from "better-sqlite3";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { seedDatabase } from "./seed";
 
@@ -154,11 +155,32 @@ const globalForDb = globalThis as unknown as {
   __civicpulseDb?: Database.Database;
 };
 
+function resolveDbPath(): string {
+  if (process.env.DATABASE_PATH) return process.env.DATABASE_PATH;
+  const tempPath = path.join(os.tmpdir(), "civicpulse.db");
+  if (process.env.VERCEL) return tempPath;
+  const localPath = path.join(process.cwd(), "data", "civicpulse.db");
+  try {
+    const dir = path.dirname(localPath);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.accessSync(dir, fs.constants.W_OK);
+    return localPath;
+  } catch {
+    return tempPath;
+  }
+}
+
 export function getDb(): Database.Database {
   if (!globalForDb.__civicpulseDb) {
-    const dbPath =
-      process.env.DATABASE_PATH || path.join(process.cwd(), "data", "civicpulse.db");
-    fs.mkdirSync(path.dirname(dbPath), { recursive: true });
+    // Serverless hosts (for example Vercel) have a read-only project folder.
+    // Use the writable temp folder when the project folder cannot be written to.
+    // The demo data is seeded on first use.
+    const dbPath = resolveDbPath();
+    try {
+      fs.mkdirSync(path.dirname(dbPath), { recursive: true });
+    } catch {
+      // The temp folder already exists.
+    }
     const db = new Database(dbPath);
     db.pragma("journal_mode = WAL");
     db.pragma("foreign_keys = ON");
