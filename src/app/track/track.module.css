@@ -1,0 +1,813 @@
+.page {
+  min-height: 72vh;
+  padding-bottom: 80px;
+  background:
+    radial-gradient(circle at 90% 0, rgba(216, 243, 107, 0.22), transparent 24%),
+    radial-gradient(circle at 2% 40%, rgba(195, 94, 63, 0.06), transparent 24%),
+    var(--paper);
+}
+
+/* ───────────── Lookup page ───────────── */
+.lookupHero {
+  padding: 56px 0 8px;
+}
+
+.lookupHero > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.lookupTitle {
+  max-width: 800px;
+  margin-top: 16px;
+  color: var(--green-deep);
+  font-family: var(--font-serif);
+  font-size: clamp(38px, 4.9vw, 59px);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.lookupTitle em {
+  color: var(--green-2);
+  font-style: italic;
+}
+
+.lookupLead {
+  max-width: 640px;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.67;
+}
+
+.lookupLead strong {
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13.5px;
+}
+
+.lookupBody {
+  padding-top: 28px;
+}
+
+.lookupWrap {
+  max-width: 870px;
+  margin: 0 auto;
+}
+
+.lookupCard {
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: var(--card);
+  box-shadow: var(--shadow-md);
+}
+
+.lookupLabel {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--green-2);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.lookupRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.lookupInputWrap {
+  position: relative;
+  flex: 1 1 250px;
+}
+
+.lookupInputWrap > svg {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.lookupInput {
+  width: 100%;
+  padding: 14px 16px 14px 42px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 999px;
+  background: #fffefb;
+  color: var(--green-deep);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.lookupInput::placeholder {
+  color: #a3ada8;
+  font-weight: 600;
+}
+
+.lookupInput:focus {
+  outline: none;
+  border-color: var(--green-2);
+  box-shadow: 0 0 0 3px rgba(26, 89, 66, 0.12);
+}
+
+.lookupRow :global(.btn) {
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.lookupError {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  background: var(--rust-soft);
+  color: #89371f;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.sampleRow {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.sampleRow > span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.sampleButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.sampleBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card-soft);
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  font-weight: 700;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.sampleBtn:hover {
+  border-color: rgba(18, 63, 48, 0.3);
+  background: #fff;
+}
+
+.sampleBtn code {
+  color: var(--green);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.lookupNote {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 11.2px;
+  line-height: 1.5;
+}
+
+.featureGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.featureCard {
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 253, 248, 0.62);
+}
+
+.featureIcon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 11px;
+  border-radius: 10px;
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.featureCard strong {
+  display: block;
+  color: var(--green-deep);
+  font-size: 12.8px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.featureCard p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.58;
+}
+
+.lookupCta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 16px;
+  margin-top: 26px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.lookupCta > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ───────────── Track view hero ───────────── */
+.hero {
+  padding: 26px 0 26px;
+  border-bottom: 1px solid var(--line);
+  background: radial-gradient(circle at 90% 0, rgba(216, 243, 107, 0.28), transparent 26%);
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 18px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  transition: color 0.15s;
+}
+
+.backLink:hover {
+  color: var(--green);
+}
+
+.heroBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(18, 63, 48, 0.08);
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.heroTitle {
+  max-width: 900px;
+  margin-top: 14px;
+  color: var(--green-deep);
+  font-family: var(--font-serif);
+  font-size: clamp(33px, 4.3vw, 51px);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.024em;
+  text-wrap: balance;
+}
+
+.heroTitle em {
+  color: var(--green-2);
+  font-style: italic;
+}
+
+.heroSub {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13.4px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.heroMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 11px;
+  margin-top: 17px;
+}
+
+.refChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 4px 3px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.refChip code {
+  color: var(--green);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.heroDate {
+  margin-left: 3px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.viewContainer {
+  padding-top: 25px;
+}
+
+.viewGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.sideCol {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.card {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+}
+
+.cardHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-bottom: 14px;
+}
+
+.cardTitle {
+  color: var(--green-deep);
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+
+.cardMeta {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Notices */
+.noticeWarn,
+.noticeDone {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 12px 13px;
+  border-radius: 13px;
+}
+
+.noticeWarn {
+  border: 1px solid rgba(196, 117, 31, 0.22);
+  background: #fbeedb;
+  color: #75440b;
+}
+
+.noticeDone {
+  border: 1px solid rgba(18, 95, 64, 0.18);
+  background: #e0f1e6;
+  color: #0f5740;
+}
+
+.noticeWarn svg,
+.noticeDone svg {
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+.noticeWarn strong,
+.noticeDone strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.noticeWarn p,
+.noticeDone p {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+/* Timeline */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  margin-top: 4px;
+}
+
+.timelineItem {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 22px;
+}
+
+.timelineItem:last-child {
+  padding-bottom: 0;
+}
+
+.timelineItem::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 32px;
+  bottom: -3px;
+  width: 1.5px;
+  background: rgba(19, 37, 31, 0.11);
+}
+
+.timelineItem:last-child::before {
+  display: none;
+}
+
+.timelineMarker {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  flex-shrink: 0;
+  border: 2px solid var(--card);
+  border-radius: 50%;
+  background: var(--paper-deep);
+  color: var(--ink-soft);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.timelineMarker[data-tone="ai"] {
+  background: #eef5d5;
+  color: #3d5a16;
+}
+
+.timelineMarker[data-tone="official"] {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.timelineMarker[data-tone="warn"] {
+  background: #fae7d2;
+  color: #88470f;
+}
+
+.timelineMarker[data-tone="resolved"] {
+  background: #d8efe2;
+  color: #0f5a3d;
+}
+
+.timelineItemLatest .timelineMarker {
+  box-shadow: 0 0 0 1px var(--line), 0 0 0 4px rgba(216, 243, 107, 0.58);
+}
+
+.timelineBody {
+  flex: 1;
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.timelineTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 3px 12px;
+}
+
+.timelineType {
+  color: var(--green-2);
+  font-size: 10.3px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.timelineTime {
+  color: var(--muted);
+  font-size: 10.6px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.timelineMsg {
+  margin-top: 5px;
+  color: var(--ink-soft);
+  font-size: 13.1px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.timelineItemLatest .timelineMsg {
+  color: var(--ink);
+}
+
+/* Snapshot */
+.snapshotList {
+  display: flex;
+  flex-direction: column;
+}
+
+.snapshotList > div {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+
+.snapshotList > div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.snapshotList dt {
+  flex: 0 0 42%;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.snapshotList dd {
+  color: var(--ink);
+  font-size: 12.4px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.due,
+.overdue {
+  display: block;
+  margin-top: 2px;
+  font-size: 10.8px;
+  font-weight: 700;
+}
+
+.due {
+  color: var(--green-2);
+}
+
+.overdue {
+  color: var(--red);
+}
+
+/* Response */
+.responseBlock {
+  margin-top: 8px;
+  padding: 12px 13px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--card-soft);
+}
+
+.responseBlock:first-of-type {
+  margin-top: 0;
+}
+
+.responseBlock span {
+  display: block;
+  color: var(--muted);
+  font-size: 9.8px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.responseBlock p {
+  margin-top: 5px;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.responseEmpty {
+  color: var(--muted);
+  font-size: 12.8px;
+  line-height: 1.65;
+}
+
+.privacyNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.privacyNote svg {
+  margin-top: 2px;
+  color: var(--green-2);
+  flex-shrink: 0;
+}
+
+/* Action band */
+.actionBand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  margin-top: 22px;
+  padding: 24px 26px;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 100% 0, rgba(216, 243, 107, 0.2), transparent 32%),
+    linear-gradient(135deg, #123f30, #0b2d23);
+  color: #fffdf8;
+}
+
+.actionTitle {
+  margin-top: 8px;
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.018em;
+}
+
+.actionBand p {
+  max-width: 520px;
+  margin-top: 6px;
+  color: rgba(255, 253, 248, 0.72);
+  font-size: 12.8px;
+  line-height: 1.6;
+}
+
+.actionButtons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.actionLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 6px;
+  color: var(--lime);
+  font-size: 12.3px;
+  font-weight: 700;
+}
+
+.actionLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ───────────── Responsive ───────────── */
+@media (max-width: 1000px) {
+  .featureGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .viewGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sideCol {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+@media (max-width: 700px) {
+  .sideCol {
+    display: flex;
+  }
+  .page {
+    padding-bottom: 58px;
+  }
+  .lookupHero {
+    padding-top: 38px;
+  }
+  .lookupCard {
+    padding: 19px 16px;
+    border-radius: 22px;
+  }
+  .lookupRow :global(.btn) {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+  .featureGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lookupCta {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .card {
+    padding: 19px 16px;
+    border-radius: 19px;
+  }
+  .hero {
+    padding: 21px 0 22px;
+  }
+  .heroTitle {
+    font-size: clamp(31px, 8.6vw, 42px);
+  }
+  .timelineMarker {
+    width: 30px;
+    height: 30px;
+  }
+  .timelineItem::before {
+    left: 14.5px;
+    top: 29px;
+  }
+  .timelineItem {
+    gap: 10px;
+  }
+  .actionBand {
+    padding: 21px 18px;
+  }
+  .actionButtons {
+    width: 100%;
+  }
+  .actionButtons :global(.btn) {
+    flex: 1 1 100%;
+  }
+  .actionLink {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+@media (max-width: 430px) {
+  .snapshotList > div {
+    gap: 10px;
+  }
+  .snapshotList dt {
+    flex-basis: 40%;
+  }
+  .sampleBtn {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .lookupInput {
+    font-size: 15.5px;
+  }
+}
