@@ -553,7 +553,7 @@ export function analyzeReport(input: AiInput): AiOutput {
     if (duplicates.refs.length > 0) summary += ` Similar to ${duplicates.refs[0]} (${Math.round(duplicates.best * 100)}% text match).`;
   } else {
     summary = `${catLabel} report at ${input.assetName}${input.lga ? ` in ${input.lga} LGA` : ""}. Severity marked ${severityLabel(input.severity ?? null).toLowerCase()}.`;
-    summary += input.taxVerified ? " Reporter has a verified Tax ID." : " Reporter is phone verified.";
+    summary += input.taxVerified ? " Reporter has a verified Kwara Tax ID." : " Reporter is not Tax ID verified.";
     summary += evidenceCount > 0 ? ` ${evidenceCount} evidence file${evidenceCount > 1 ? "s" : ""} attached.` : " No evidence attached.";
     if (lowDetail) summary += " The account is brief and may need follow-up.";
     if (duplicates.refs.length > 0) summary += ` Similar to ${duplicates.refs[0]} (${Math.round(duplicates.best * 100)}% text match).`;

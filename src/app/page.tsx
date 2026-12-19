@@ -40,7 +40,7 @@ const TRUST_ITEMS = [
   {
     icon: ShieldCheck,
     title: "Verified identity",
-    text: "A one-time phone check for hospital users. A Kwara Tax ID check for infrastructure reporters.",
+    text: "Every reporter signs in with a Kwara Tax ID: the 10-digit TIN plus the full name on the tax record. The TIN identifies who reported.",
   },
   {
     icon: Camera,
@@ -64,8 +64,8 @@ const STEPS = [
     number: "01",
     icon: ShieldCheck,
     title: "Verify",
-    text: "Hospital reporters verify a phone number with a one-time code. Infrastructure reporters also verify their Kwara Tax ID. Prototype checks are simulated.",
-    tags: ["Phone OTP", "Tax ID"],
+    text: "Reporters sign in with their Kwara Tax ID: the 10-digit TIN and full name. Only citizens with a verified TIN can report hospital care or infrastructure. Prototype checks are simulated.",
+    tags: ["Tax ID", "Full name"],
   },
   {
     number: "02",
@@ -210,7 +210,7 @@ export default function HomePage() {
                 </Link>
               </div>
               <div className={styles.heroMicro}>
-                <span><CheckCircle2 size={14} aria-hidden="true" /> No Tax ID needed for hospital reports</span>
+                <span><CheckCircle2 size={14} aria-hidden="true" /> Verified Kwara Tax ID required</span>
                 <span><CheckCircle2 size={14} aria-hidden="true" /> Takes about 2 minutes</span>
               </div>
               <div className={styles.heroStats} aria-label="Prototype snapshot from sample data">
@@ -331,7 +331,7 @@ export default function HomePage() {
                   <span className={`${styles.trackIcon} ${styles.trackIconHospital}`}>
                     <HeartPulse size={25} aria-hidden="true" />
                   </span>
-                  <span className={styles.trackKicker}>For patients, visitors &amp; caregivers</span>
+                  <span className={styles.trackKicker}>For Tax ID verified patients, visitors &amp; caregivers</span>
                 </div>
                 <h3 className={styles.trackTitle}>Tell the hospital what care felt like.</h3>
                 <p className={styles.trackText}>
@@ -341,8 +341,8 @@ export default function HomePage() {
                 <ul className={styles.trackList}>
                   <li><CheckCircle2 size={17} aria-hidden="true" /><span>Rate care, professionalism, cleanliness, waiting time and facilities</span></li>
                   <li><CheckCircle2 size={17} aria-hidden="true" /><span>Add a photo or a short clip as evidence</span></li>
-                  <li><CheckCircle2 size={17} aria-hidden="true" /><span>Verified by phone in under a minute</span></li>
-                  <li><CheckCircle2 size={17} aria-hidden="true" /><span>No Tax ID needed</span></li>
+                  <li><CheckCircle2 size={17} aria-hidden="true" /><span>Sign in with your verified Kwara Tax ID</span></li>
+                  <li><CheckCircle2 size={17} aria-hidden="true" /><span>Your Tax ID identifies you to officials, never the public</span></li>
                 </ul>
                 <div className={styles.trackActions}>
                   <Link href="/report/hospital" className="btn btnPrimary">

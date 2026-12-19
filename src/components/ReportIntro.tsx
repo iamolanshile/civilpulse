@@ -14,12 +14,12 @@ const COPY: Record<
         Tell us how the hospital <em>cared for you.</em>
       </>
     ),
-    lead: "For patients, visitors and caregivers at Senator Oluremi Tinubu Hospital and other public hospitals in Kwara. Your name is never shown publicly.",
+    lead: "For Tax ID verified patients, visitors and caregivers at Senator Oluremi Tinubu Hospital and other public hospitals in Kwara. Your Tax ID identifies you to officials. Your name is never shown publicly.",
     aside: [
-      "A phone number you can verify",
+      "A verified Kwara Tax ID (10 digits) and your full name as on the tax record",
       "About 2 minutes to complete",
       "Photos or a short clip (optional)",
-      "No Tax ID needed",
+      "No phone number needed",
     ],
   },
   infrastructure: {
@@ -31,7 +31,7 @@ const COPY: Record<
     ),
     lead: "For Kwara citizens with a verified Tax ID. Tell government what is broken, where it is, and how it affects people.",
     aside: [
-      "A Kwara Tax ID (10 digits) — that is all you need to sign in",
+      "A verified Kwara Tax ID (10 digits) and your full name as on the tax record",
       "No phone number needed",
       "Street, landmark and LGA",
       "Photos or a short clip (optional)",
@@ -66,7 +66,7 @@ export function ReportIntro({ kind }: { kind: ReportKind }) {
           </ul>
           <p className={styles.asideNote}>
             {kind === "hospital"
-              ? "Your phone number, evidence and full story are never shown on the public timeline."
+              ? "Your Tax ID, name, evidence and full story are never shown on the public timeline."
               : "Your Tax ID is stored only as a keyed hash and its last 4 digits. It is never shown publicly."}
           </p>
         </aside>

@@ -115,7 +115,7 @@ const BANDS = [
 ];
 
 const THREAT_ROWS = [
-  ["Fake or stolen identity", "Phone OTP with expiry, attempt limit and rate limit. Infrastructure adds a Tax ID check against a simulated registry, limited to 6 attempts per account in 10 minutes. Phone and TIN are stored as hashes plus last four digits."],
+  ["Fake or stolen identity", "Every reporter signs in with a Kwara Tax ID check: 10-digit TIN plus exact full name against a simulated registry, rate limited per IP. The TIN is the unique identity of the reporter. The TIN is stored as a hash plus the last four digits."],
   ["One person floods the system", "In-memory rate limits on code requests and submissions. A trust score starts at 55 for every account. Every action is logged."],
   ["Same photo used again", "SHA-256 and dHash on every file. Reuse across reports is flagged, shown as a red indicator and cuts the priority score by 12."],
   ["Copy-paste or duplicate reports", "30-day text similarity check. Matches are linked on the case, marked “possible duplicate” and ranked lower. A human still reviews them."],
@@ -148,7 +148,7 @@ const SCHEMA_ROWS = [
 ];
 
 const FLOW_HOSPITAL = [
-  "Open /report/hospital. Senator Oluremi Tinubu Hospital is pre-selected. You may choose another public hospital.",
+  "Open /report/hospital and sign in with your Kwara Tax ID: 10-digit TIN plus full name, checked against the simulated registry. Senator Oluremi Tinubu Hospital is pre-selected. You may choose another public hospital.",
   "Step 1, Your visit: hospital, department or unit, whether you were a patient, visitor or caregiver, and the visit date.",
   "Step 2, Ratings & story: overall stars, four ratings (staff professionalism, cleanliness, waiting time, facility condition), recommendation, main concern, your story and up to 3 files.",
   "Step 3, Review & send: check the AI preview and consent. Submit. The server returns a reference such as CP-7K2M9A.",
@@ -157,7 +157,7 @@ const FLOW_HOSPITAL = [
 ];
 
 const FLOW_INFRA = [
-  "Open /report/infrastructure and verify your phone by OTP. If your account is not yet Tax-ID verified, enter the 10-digit TIN and full name to check them against the simulated registry.",
+  "Open /report/infrastructure and sign in with your Kwara Tax ID: the 10-digit TIN and full name, checked against the simulated registry.",
   "Step 1, Asset & location: asset type, asset name, LGA (all 16), street or landmark, severity and date observed.",
   "Step 2, Issue & story: issue category, what you saw (25–2,000 characters) and up to 3 files.",
   "Step 3, Review & send: check the AI preview, consent and submit.",
@@ -210,7 +210,7 @@ export default function BlueprintPage() {
               <span className={styles.heroCardLabel}>At a glance</span>
               <dl className={styles.heroCardList}>
                 <div><dt>Two tracks</dt><dd>Hospital experience · Public infrastructure</dd></div>
-                <div><dt>Identity</dt><dd>Phone OTP for all. Tax ID for infrastructure.</dd></div>
+                <div><dt>Identity</dt><dd>Verified Kwara Tax ID (TIN + full name) for every reporter.</dd></div>
                 <div><dt>Output</dt><dd>Prioritised case, public timeline, audit log</dd></div>
                 <div><dt>Demo data</dt><dd>15 sample reports across 6 LGAs</dd></div>
                 <div><dt>Built for</dt><dd>Kwara AI Summit 2.0 · 18–19 Dec 2026 · Ilorin</dd></div>
@@ -288,9 +288,10 @@ export default function BlueprintPage() {
               <div className={styles.callout}>
                 <Info size={17} aria-hidden="true" />
                 <p>
-                  <strong>Scope of this prototype.</strong> Hospital feedback is open to phone-verified patients, visitors
-                  and caregivers. Infrastructure reporting needs a Tax-ID-verified account. Every dashboard record is
-                  sample data. CivicPulse AI is an independent hackathon project, not an official government portal.
+                  <strong>Scope of this prototype.</strong> Only citizens with a verified Kwara Tax ID can report:
+                  patients, visitors and caregivers for hospital feedback, and citizens for infrastructure. The TIN is
+                  the unique identity of the reporter. Every dashboard record is sample data. CivicPulse AI is an
+                  independent hackathon project, not an official government portal.
                 </p>
               </div>
             </section>
@@ -363,7 +364,7 @@ export default function BlueprintPage() {
               <h3 className={styles.subhead}>One report, end to end</h3>
               <ol className={styles.steps}>
                 {[
-                  ["Verify", "Phone OTP creates a session. Infrastructure reports add the Tax ID check."],
+                  ["Verify", "Kwara Tax ID check (TIN + full name) creates a session for every reporter."],
                   ["Collect", "Three short form steps. Evidence is compressed and fingerprinted before upload."],
                   ["Validate", "The server checks the session, allowed values, file signatures and size limits."],
                   ["Triage", "The engine returns category, tone, urgency, spam risk, duplicate refs, score, desk and SLA."],
@@ -423,7 +424,7 @@ export default function BlueprintPage() {
                     </div>
                   </div>
                   <ul className={styles.checkList}>
-                    <li><strong>Verified entry.</strong> Simulated phone OTP (6 digits, 10-minute expiry, 5 attempts, rate limited). Simulated Tax ID check (10-digit TIN, exact name, linked phone, LGA).</li>
+                    <li><strong>Verified entry.</strong> Simulated Tax ID check for every reporter: 10-digit TIN plus exact full name against the demo registry. The TIN is the unique identity of the reporter. Rate limited per IP.</li>
                     <li><strong>Hospital reporting.</strong> Three steps, overall stars and four ratings, recommendation, topic, story, up to 3 files. Remi Tinubu Hospital is the default.</li>
                     <li><strong>Infrastructure reporting.</strong> 9 asset types, all 16 LGAs, location detail, severity, story and files.</li>
                     <li><strong>Evidence pipeline.</strong> JPEG, PNG, WebP, MP4, WebM, QuickTime. Max 3 files, 5 MB each, 9 MB total. SHA-256 and dHash. Brightness and sharpness quality check.</li>
@@ -569,7 +570,7 @@ export default function BlueprintPage() {
                     <span className={`${styles.flowIcon} ${styles.flowIconHospital}`}><HeartPulse size={17} aria-hidden="true" /></span>
                     <div><h3>Hospital reporter</h3><p>Patient, visitor or caregiver</p></div>
                   </div>
-                  <div className={styles.flowGate}><Phone size={13} aria-hidden="true" /> Gate: phone OTP (simulated). No Tax ID needed.</div>
+                  <div className={styles.flowGate}><KeyRound size={13} aria-hidden="true" /> Gate: Kwara Tax ID (TIN + full name, simulated).</div>
                   <ol className={styles.flowList}>
                     {FLOW_HOSPITAL.map((step, i) => (
                       <li key={step}><span>{i + 1}</span><p>{step}</p></li>
@@ -582,7 +583,7 @@ export default function BlueprintPage() {
                     <span className={`${styles.flowIcon} ${styles.flowIconInfra}`}><Landmark size={17} aria-hidden="true" /></span>
                     <div><h3>Infrastructure reporter</h3><p>Citizen with a Kwara Tax ID</p></div>
                   </div>
-                  <div className={styles.flowGate}><KeyRound size={13} aria-hidden="true" /> Gate: phone OTP + Tax ID (simulated).</div>
+                  <div className={styles.flowGate}><KeyRound size={13} aria-hidden="true" /> Gate: Kwara Tax ID (TIN + full name, simulated).</div>
                   <ol className={styles.flowList}>
                     {FLOW_INFRA.map((step, i) => (
                       <li key={step}><span>{i + 1}</span><p>{step}</p></li>
@@ -1124,7 +1125,7 @@ export default function BlueprintPage() {
                 <div className={styles.card}>
                   <h3 className={styles.cardTitle}>Stated limits</h3>
                   <ul className={styles.plainList}>
-                    <li><strong>Identity is simulated.</strong> No SMS is sent. The demo code is shown on screen and pre-filled. The Tax ID registry has three fake records and is not connected to KW-IRS. Any phone-verified account can claim one of those fake identities with the matching TIN and name. A real registry would bind the TIN to the taxpayer.</li>
+                    <li><strong>Identity is simulated.</strong> The Tax ID registry has three fake records and is not connected to KW-IRS. Anyone who enters one of those fake TINs with the matching full name signs in as that identity. A real registry would bind the TIN to the taxpayer with a live KW-IRS / NRS check.</li>
                     <li><strong>All report data is sample data.</strong> The 15 seeded reports are fictional and labelled as samples. They are not real complaints or real patients.</li>
                     <li><strong>This is not an official portal.</strong> It has no connection to the Kwara State Government, the hospital or any ministry.</li>
                     <li><strong>The AI is a rules engine.</strong> It works best on clear English. It cannot understand Yoruba, Hausa or Pidgin well, and it can miss sarcasm. Image checks measure light and sharpness, not what is in the photo.</li>

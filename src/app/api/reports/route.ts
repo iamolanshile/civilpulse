@@ -56,6 +56,15 @@ export async function POST(req: Request) {
         { status: 403, headers: NO_STORE },
       );
     }
+    if (!user.taxVerified) {
+      return NextResponse.json(
+        {
+          error: "Sign in with your verified Kwara Tax ID before sending a report.",
+          code: "TAX_REQUIRED",
+        },
+        { status: 403, headers: NO_STORE },
+      );
+    }
 
     const limit = rateLimit(`report-create:user:${user.id}`, 8, 10 * 60 * 1000);
     if (!limit.ok) return tooMany(limit.retryAfterSeconds, "You have sent several reports in a short time. Wait a few minutes before trying again.");
@@ -167,15 +176,6 @@ export async function POST(req: Request) {
     }
 
     if (kind === "infrastructure") {
-      if (!user.taxVerified) {
-        return NextResponse.json(
-          {
-            error: "Sign in with your Kwara Tax ID before sending an infrastructure report.",
-            code: "TAX_REQUIRED",
-          },
-          { status: 403, headers: NO_STORE },
-        );
-      }
       assetName = cleanText(body.assetName, 120);
       if (assetName.length < 3) errors.push("Enter the name of the road, building or facility.");
       const typeKeys = INFRA_TYPES.map((t) => t.value) as readonly string[];
@@ -364,8 +364,8 @@ export async function POST(req: Request) {
 
       const receivedMessage =
         kind === "hospital"
-          ? `Report received from a ${user.taxVerified ? "Tax ID verified" : "phone-verified"} hospital user.`
-          : `Infrastructure report received from a ${user.taxVerified ? "Tax ID verified" : "phone-verified"} citizen.`;
+          ? `Report received from a Tax ID verified hospital user (TIN •••• ${user.taxIdLast4 ?? "••••"}).`
+          : `Infrastructure report received from a Tax ID verified citizen (TIN •••• ${user.taxIdLast4 ?? "••••"}).`;
       insertEvent.run(reportId, "received", receivedMessage, nowIso);
       insertEvent.run(
         reportId,

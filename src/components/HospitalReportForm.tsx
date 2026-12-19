@@ -11,7 +11,7 @@ import {
   Send,
   ShieldCheck,
 } from "lucide-react";
-import { PhoneVerify } from "./PhoneVerify";
+import { TaxVerifyCard } from "./TaxVerifyCard";
 import { EvidenceUploader, type LocalEvidence } from "./EvidenceUploader";
 import { StarRating } from "./StarRating";
 import { ReportSuccess, type SubmitSuccess } from "./ReportSuccess";
@@ -218,7 +218,13 @@ export function HospitalReportForm() {
       };
       if (res.status === 401) {
         setUser(null);
-        setErrors([data.error ?? "Your session expired. Verify your phone number again, then send the report."]);
+        setErrors([data.error ?? "Your session expired. Sign in with your Tax ID again, then send the report."]);
+        focusTop();
+        return;
+      }
+      if (data.code === "TAX_REQUIRED") {
+        setUser((u) => (u ? { ...u, taxVerified: false } : u));
+        setErrors([data.error ?? "Sign in with your verified Kwara Tax ID before sending a report."]);
         focusTop();
         return;
       }
@@ -254,12 +260,13 @@ export function HospitalReportForm() {
     );
   }
 
-  if (!user) {
+  if (!user || !user.taxVerified) {
     return (
       <div className={styles.gateWrap}>
-        <PhoneVerify onVerified={(u) => { setUser(u); setErrors([]); }} />
+        <TaxVerifyCard onVerified={(u) => { setUser(u); setErrors([]); }} />
         <p className={styles.gateNote}>
-          One quick check keeps the record credible. In this prototype, no SMS is sent and the code appears on screen.
+          Your Tax ID is used only to sign in and identify you to officials. It is never shown publicly. Prototype
+          mode: no real tax record is checked.
         </p>
       </div>
     );
@@ -274,9 +281,8 @@ export function HospitalReportForm() {
       <div className={styles.sessionBar}>
         <div className={styles.sessionInfo}>
           <ShieldCheck size={16} aria-hidden="true" />
-          <span>{user.taxVerified && user.name ? `Verified as ${user.name}` : "Phone verified"}</span>
-          <span className={styles.sessionTag}>Phone •••• {user.phoneLast4 ?? "••••"}</span>
-          {user.taxVerified && <span className={styles.sessionTag}>Tax ID verified</span>}
+          <span>{user.name ? `Verified as ${user.name}` : "Verified citizen"}</span>
+          <span className={styles.sessionTag}>Tax ID •••• {user.taxIdLast4 ?? "••••"}</span>
         </div>
         <button type="button" className={styles.signOutBtn} onClick={signOut}>
           <LogOut size={12} style={{ display: "inline", marginRight: 4, verticalAlign: "-1px" }} aria-hidden="true" />
@@ -423,7 +429,7 @@ export function HospitalReportForm() {
                     </button>
                   ))}
                 </div>
-                <p className={styles.fieldHint}>We never show your name, phone number or full story on the public timeline.</p>
+                <p className={styles.fieldHint}>We never show your name, Tax ID or full story on the public timeline.</p>
               </div>
             </div>
           </>
@@ -594,8 +600,8 @@ export function HospitalReportForm() {
                 />
                 <span>
                   I confirm this report is a truthful account of my experience. I understand that AI triage is an
-                  assistive first read, that a person must review it, and that I may be contacted on my verified number
-                  for follow-up.
+                  assistive first read, that a person must review it, and that officials may reply on the public
+                  tracking page.
                 </span>
               </label>
 
