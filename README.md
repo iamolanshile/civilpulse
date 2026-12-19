@@ -30,7 +30,7 @@ npm run build
 npm run start
 ```
 
-The SQLite database is created and seeded automatically on first use at `data/civicpulse.db`. No API key or cloud account is needed.
+The SQLite database is created and seeded automatically on first use at `data/civicpulse.db`. On Vercel it is created in the temp folder instead (see [Deploying on Vercel](#deploying-on-vercel)). No API key or cloud account is needed.
 
 Reset the demo data at any time:
 
@@ -46,8 +46,20 @@ Copy `.env.example` to `.env.local` only if you need to change defaults:
 | Variable | Purpose |
 | --- | --- |
 | `AUTH_SECRET` | Secret used to key phone, Tax ID and OTP hashes. A demo default is used when unset. Set a long random value in production. |
-| `DATABASE_PATH` | Absolute path for the SQLite file. Defaults to `./data/civicpulse.db`. |
+| `DATABASE_PATH` | Absolute path for the SQLite file. Defaults to `./data/civicpulse.db` locally, or `civicpulse.db` in the temp folder on Vercel when the project folder is read-only. |
 | `CIVICPULSE_SECURE_COOKIES` | Set to `1` only when the site is served over HTTPS. |
+
+---
+
+## Deploying on Vercel
+
+The live prototype is at **https://civilpulse-zeta.vercel.app/**. Vercel deploys the app from the GitHub `main` branch.
+
+- **Temp database.** Vercel has a read-only project folder, so the app cannot write to `data/`. In `src/lib/db.ts`, the app tries the local `data` folder first and falls back to the host's temp folder (`/tmp/civicpulse.db`) when that folder is read-only, or when `VERCEL` is set.
+- **The demo database can reset.** The temp folder is not permanent. New reports, new accounts and official updates can be lost when a server instance restarts or a new deploy goes out. The sample data is seeded again on first use, so the home page, sample tracking codes and demo login keep working.
+- **One database per server instance.** Each running instance has its own temp database, so a change made on one instance may not show on another.
+- **For data that must last,** deploy to a host with a persistent disk and set `DATABASE_PATH` to a file on that disk, or move the data to a hosted database.
+- **Production secret.** Set a long random `AUTH_SECRET` in the Vercel project settings (Environment Variables), then redeploy.
 
 ---
 
@@ -187,7 +199,7 @@ Before any real deployment: connect a real SMS gateway and the KW-IRS verificati
 - Identity checks are simulated: no SMS is sent and the Tax ID registry has only three fake records. In the demo, any phone-verified account can claim one of those fake identities with the matching TIN and name; a real registry would bind the TIN to the taxpayer.
 - All seeded reports, names and TINs are test data.
 - The AI is a rules engine built for clear English. It cannot judge what is inside a photo; image checks only measure light and sharpness.
-- SQLite and in-memory rate limits assume one server process.
+- SQLite and in-memory rate limits assume one server process. On Vercel, the database lives in the temp folder, so demo data can reset when the server restarts (see [Deploying on Vercel](#deploying-on-vercel)).
 - No outbound SMS or email notifications are sent.
 
 ---
